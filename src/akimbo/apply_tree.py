@@ -72,6 +72,7 @@ def dec(
     outtype: Callable[[ak.contents.Content], ak.contents.Content] | None = None,
     inmode: Literal["arrow", "numpy", "ak", "other"] = "ak",
     match_kwargs=None,
+    expect_option_type: bool = False,
 ):
     """Make a nested/ragged version of an operation to apply throughout a tree"""
     match_kw = match_kwargs
@@ -99,6 +100,9 @@ def dec(
         else:
             part = arr
 
+        if expect_option_type:
+            # Keep nulls introduced by the Arrow kernel itself.
+            kwargs["expect_option_type"] = True
         out = run_with_transform(
             part,
             func,

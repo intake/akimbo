@@ -102,7 +102,9 @@ class StringAccessor:
         attr = self.method_name(attr)
         return getattr(ak.str, attr)
 
-    strptime = staticmethod(dec(strptime, match=match_string, inmode="arrow"))
+    strptime = staticmethod(
+        dec(strptime, match=match_string, inmode="arrow", expect_option_type=True)
+    )
     repeat = staticmethod(dec(repeat, match=match_string, inmode="arrow"))
     join_el = staticmethod(dec(concat, match=match_string, inmode="arrow"))
 
